@@ -137,11 +137,13 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
 .chip {
   font-size: 12px;
   color: var(--muted);
+  line-height: 1.35;
 }
 
 .status {
@@ -149,6 +151,7 @@ body {
   border-radius: 999px;
   padding: 2px 8px;
   border: 1px solid;
+  white-space: nowrap;
 }
 
 .safe {
