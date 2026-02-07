@@ -1,0 +1,8 @@
+.next
+node_modules
+npm-debug.log*
+.DS_Store
+.env.local
+.env
+venv
+data/deals-cache.json
