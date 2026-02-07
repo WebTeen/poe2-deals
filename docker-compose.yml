@@ -1,10 +1,12 @@
 services:
   poe2-deals:
-    build: .
+    build:
+      context: /tmp/zfsv3/sata11/13965810120/data/docker/poe2-deals
+      dockerfile: Dockerfile
     container_name: poe2-deals
     restart: unless-stopped
     ports:
-      - "${HOST_PORT:-3000}:3000"
+      - "3999:3000"
     environment:
       NODE_ENV: production
       PORT: 3000
@@ -13,11 +15,17 @@ services:
       DEALS_RESET_MINUTE: 5
       SCHEDULER_POLL_MINUTES: 5
       FETCH_TIMEOUT_MS: 25000
-      REFRESH_TOKEN: change-this-token
+      REFRESH_TOKEN: a23958bb-55a1-49a8-8e45-d8afc2607736
     volumes:
-      - ./data:/app/data
+      - /tmp/zfsv3/sata11/13965810120/data/docker/poe2-deals/data:/app/data
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
       interval: 30s
       timeout: 5s
       retries: 3
